@@ -162,7 +162,7 @@ fact_invoices (invoice_sk, customer_sk, date_sk, amount_cents, status)
 cdc-elt-native/
 ├── compose.yaml
 ├── settings.gradle.kts           # include dos módulos
-├── build.gradle.kts              # parent, multi-módulo
+├── buildSrc/                     # convention plugins (Java 21, Spring Boot, GraalVM)
 ├── fleet-common/                 # DTOs de envelope Debezium, hints compartilhados
 ├── fleet-ingestor/               # Kafka → Parquet
 │   ├── src/main/java/
@@ -202,12 +202,12 @@ docker compose up -d postgres redpanda debezium minio
 ./gradlew -pl fleet-transformer flyway:migrate
 
 # carga sintética
-./gradlew -pl loadgen spring-boot:run
+./gradlew :loadgen:bootRun
 
 # serviços
-./gradlew -pl fleet-ingestor    spring-boot:run
-./gradlew -pl fleet-transformer spring-boot:run
-./gradlew -pl fleet-api         spring-boot:run
+./gradlew :fleet-ingestor:bootRun
+./gradlew :fleet-transformer:bootRun
+./gradlew :fleet-api:bootRun
 ```
 
 ### Modo nativo
