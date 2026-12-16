@@ -5,6 +5,8 @@
 [![Java](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-brightgreen)](https://spring.io/projects/spring-boot)
 [![GraalVM](https://img.shields.io/badge/GraalVM-CE%2021-blue)](https://www.graalvm.org/)
+[![Build Validation](https://github.com/pedrop3/cdc-elt-native/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pedrop3/cdc-elt-native/actions/workflows/ci.yml)
+
 
 ---
 
