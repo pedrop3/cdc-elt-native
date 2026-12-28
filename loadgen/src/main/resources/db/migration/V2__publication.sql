@@ -1,0 +1,1 @@
+CREATE PUBLICATION dbz_publication FOR TABLE customers, vehicles, trips, invoices;
