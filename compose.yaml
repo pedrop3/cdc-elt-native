@@ -6,10 +6,11 @@ services:
       - '4317'
       - '4318'
   postgres:
-    image: 'postgres:latest'
+    image: 'postgres:19'
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=4", "-c", "max_wal_senders=4"]
     environment:
-      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_DB=fleet'
       - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      - 'POSTGRES_USER=cdc'
     ports:
-      - '5432'
+      - '9005:5432'

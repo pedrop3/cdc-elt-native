@@ -227,7 +227,7 @@ Build nativo leva de 3 a 6 minutos por módulo. Use JVM no dia a dia; nativo no 
 
 ```bash
 # 1. altera um registro na origem
-docker compose exec postgres psql -U fleet -d fleet -c \
+docker compose exec postgres psql -U cdc -d fleet -c \
   "UPDATE invoices SET status='paid', paid_at=now() WHERE id=42;"
 
 # 2. o evento aparece no tópico
